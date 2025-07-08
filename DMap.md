@@ -50,3 +50,16 @@ This is essentially all the Parse function does - it reads entities from a map f
 
 ### GLTF load specifics
 The gltf parser assigns any nodes whose name starts with 'BSP' or 'worldspawn.' to the worldspawn entity.
+
+## ProcessMapEntity
+
+This populates an element in `dmapGlobals.uEntities[]` based on the entity passed in.
+For each primitive in the entity, depending on the type either `ParseBrush`, `ParsePatch` or `ParsePolygonMesh` is called. For gltf, ParsePolygonMesh will always be called.
+
+### ParsePolygonMesh
+
+```c++
+static int ParsePolygonMesh( const MapPolygonMesh* mesh, int primitiveNum, int numPolygons )
+```
+ 
+
