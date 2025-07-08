@@ -82,5 +82,7 @@ ProcessModel function. If ProcessModel returns false, Process Models returns fal
 bool ProcessModel( uEntity_t* e, bool floodFill )
 ```
 
+First a BSP tree is built using `MakeStructuralBspFaceList`. What this does is iterate though each primitive and then each bsptri (assuming a mesh primitive) and creates a winding for every triangle. Given this face list, `FaceBSP` is called to build the actual tree.
+
 
 # Build collision map
