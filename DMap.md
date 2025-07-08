@@ -54,7 +54,9 @@ The gltf parser assigns any nodes whose name starts with 'BSP' or 'worldspawn.' 
 ## ProcessMapEntity
 
 This populates an element in `dmapGlobals.uEntities[]` based on the entity passed in.
+This element is assigned to a variable called _uEntity_ which has map.cpp file scope.
 For each primitive in the entity, depending on the type either `ParseBrush`, `ParsePatch` or `ParsePolygonMesh` is called. For gltf, ParsePolygonMesh will always be called.
+
 
 ### ParsePolygonMesh
 
@@ -62,4 +64,23 @@ For each primitive in the entity, depending on the type either `ParseBrush`, `Pa
 static int ParsePolygonMesh( const MapPolygonMesh* mesh, int primitiveNum, int numPolygons )
 ```
  
+A new primitive_t object called `prim` is allocated and added to the end of the uEntity->primitives list.
+We loop over each face in the mesh, triangulating any n-gons such as quads.
+Each triangle is prepended to prim->bsptris
 
+# Process Models
+
+Once LoadDMapFile has completed, we have a format independent map representation which we can reason about.
+The main work is performed by the ProcessModels function in `dmap.cpp`
+
+The function iterates over each entity in the map (i.e. dmapGlobals.uEntities) that has primitives and calls the
+ProcessModel function. If ProcessModel returns false, Process Models returns false and the dmap fails with a leak.
+
+## ProcessModel
+
+```c++
+bool ProcessModel( uEntity_t* e, bool floodFill )
+```
+
+
+# Build collision map
