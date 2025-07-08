@@ -86,3 +86,8 @@ First a BSP tree is built using `MakeStructuralBspFaceList`. What this does is i
 
 
 # Build collision map
+
+The collision map is built from the parsed map by calling the following LoadMap function.
+```c++
+void idCollisionModelManagerLocal::LoadMap( const idMapFile* mapFile, bool ignoreOldCollisionFile )
+```
