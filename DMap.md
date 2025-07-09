@@ -112,5 +112,13 @@ The collision model is named by looking at the entities `model` property and the
 
 First a `cm_model_t` called `model` is instantiated using `AllocModel()` with the node member initialised via `AllocNode()`.
 
+We next accumulate the bounding box for all the primitives in the entity. It looks like this information is only used to generate a hash value.
+
+For each primitive we then call `ConvertMesh`.
+model->node is set via `CreateAxialBSPTree`
+`FinishModel` is then called which optimises the model by merging polygons, removing any internal edges and calculating the remaining edge normals.
+
+
+
 
 
