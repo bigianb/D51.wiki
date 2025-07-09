@@ -106,7 +106,7 @@ cm_model_t* idCollisionModelManagerLocal::CollisionModelForMapEntity( const idMa
 ```
 
 This builds a collision model for a map entity. A collision model is returned for every map entity which has a primitive list.
-It seems inefficient that nonsolid entities also generate a collision model.
+It seems inefficient that nonsolid entities also generate a collision model but the collision model is also used for triggers which are non solid.
 
 The collision model is named by looking at the entities `model` property and then its `name` property - if neither exist then it falls back to a default name.
 
