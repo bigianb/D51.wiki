@@ -91,3 +91,26 @@ The collision map is built from the parsed map by calling the following LoadMap 
 ```c++
 void idCollisionModelManagerLocal::LoadMap( const idMapFile* mapFile, bool ignoreOldCollisionFile )
 ```
+
+This resets the state via `SetupTrmModelStructure()` and then calls `BuildModels`.
+
+BuildModels loads the proc file (the BSP generated earlier) and then iterates over all entities in the map calling
+`CollisionModelForMapEntity(entity)` on each and accumulating the result in the `models` array. These models are then written out
+as the `.cm` file.
+
+## CollisionModelForMapEntity(entity)
+
+
+```c++
+cm_model_t* idCollisionModelManagerLocal::CollisionModelForMapEntity( const idMapEntity* mapEnt )
+```
+
+This builds a collision model for a map entity. A collision model is returned for every map entity which has a primitive list.
+It seems inefficient that nonsolid entities also generate a collision model.
+
+The collision model is named by looking at the entities `model` property and then its `name` property - if neither exist then it falls back to a default name.
+
+First a `cm_model_t` called `model` is instantiated using `AllocModel()` with the node member initialised via `AllocNode()`.
+
+
+
